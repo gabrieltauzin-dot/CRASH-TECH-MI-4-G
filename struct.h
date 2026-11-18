@@ -5,13 +5,13 @@ char* val;
 struct chainon* suivant;
 }Chainon;
 
-typedef struct c2c{
+typedef struct liste{
 Chainon lst;
-struct c2c* suivant;
-}C2C;
+struct liiste* suivant;
+}Liste;
 
 typedef struct arbre{
-C2C noeud;
+Liste noeud;
 struct arbre* fg;
 struct arbre* fd;
 }Arbre;
