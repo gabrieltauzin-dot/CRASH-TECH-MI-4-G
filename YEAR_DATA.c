@@ -1,1 +1,52 @@
 
+#include<stdio.h>
+#include<stdlib.h>
+#define TAILLE 20
+#include"structure.h"
+
+Annee creeAnnee(){
+	Annee a;
+	a.nb_accident = 0;
+	a.indemne = 0; 
+	a.mort = 0;
+	a.blesse_grave = 0;
+	a.blesse_leger = 0;
+	return a;
+}
+
+int max(int a, int b){
+	return a>b ? a:b;
+}
+
+void year_data(FILE *fichier, Annee tab[TAILLE]){
+	char tmp[1000];
+	fgets(tmp,999,fichier);
+	int b, an, id, severite;
+	while(fscanf(fichier,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &an, &id, &b, &b, &b, &severite, &b, &b, &b)==9){
+		//printf("%d",severite);
+		switch(severite){
+			case 0: 
+				break;
+			case 1 : 
+				tab[an-2005].indemne++;
+				break;
+			case 2: 
+				tab[an-2005].mort++;
+				break;
+			case 3:
+				tab[an-2005].blesse_grave++;
+				break;
+			case 4:
+				tab[an-2005].blesse_leger++;
+				break;
+			default :
+				printf("==============\n");
+				exit(2);
+		}
+		tab[an-2005].nb_accident = max(id,tab[an-2005].nb_accident);
+	}
+	for(int i = 0; i < TAILLE; i++){
+		printf("Année : %d ,Nombre d'accident : %d, nombre de personne indemne : %d, nombre de mort : %d, nombre de blessé grave: %d, nombre de blessé légers : %d \n",i+2005,tab[i].nb_accident,tab[i].indemne,tab[i].mort,tab[i].blesse_grave,tab[i].blesse_leger);
+	}
+}
+
