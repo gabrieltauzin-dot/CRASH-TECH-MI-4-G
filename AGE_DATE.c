@@ -1,8 +1,5 @@
-#include"structure.h"
 #include"fonction.h"
-#include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
+
 Chainon* creeChainon(StatAge a){
 	Chainon* nouveau = malloc(sizeof(Chainon));
 	if (nouveau==NULL){
@@ -16,13 +13,11 @@ Chainon* creeChainon(StatAge a){
 StatAge creeSA(int age){
 	StatAge nouveau;
 	nouveau.age = age;
-	nouveau.total=0;
-	nouveau.pieton=0;
-	nouveau.passager=0;
-	nouveau.conducteur=0;
-	nouveau.homme=0;
-	nouveau.femme=0;
-	nouveau.nonSpecifie=0;
+	for (int i=0; i<3;i++){
+		for (int j=0;j<3;j++){
+			nouveau.stat[i][j]=0;
+		}
+	}
 	
 	return nouveau;
 }
@@ -63,43 +58,16 @@ Chainon* trouverC(Chainon* lst, int age){
 }
 
 StatAge incremente(Donnee d, StatAge a){
-	//printf("JE BZ VOS MERE LES PUTES");
-	a.total+=1;
-	switch(d.type){
-		case 1 : 
-			a.conducteur++;
-			break;
-		case 2 : 
-			a.passager++;
-			break;
-		case 3 : 
-			a.pieton++;
-			break;
-		default :
-			break;
-	}
-	switch(d.genre){
-		case 1 : 
-			a.homme++;
-			break;
-		case 2 :
-			a.femme++;
-			break;
-		default :
-			a.nonSpecifie++;
-			break;
-	}
-	return a;
-	
+    if (d.genre < 0 || d.genre > 2 ||
+        d.type < 1 || d.type > 3) {
+        return a;
+    }
+
+    a.stat[d.genre][d.type - 1]++;
+
+    return a;
 }
 
-void affiche (Chainon* lst){
-	while(lst !=NULL){
-		printf("Age : %d,Nombre au total : %d, nombre de conducteur : %d, nombre passager : %d, nombre pieton : %d, nombre d'homme : %d, nombre de femme : %d, nombre de non spécifié : %d\n",lst->elmt.age,lst->elmt.total,lst->elmt.conducteur,lst->elmt.passager,lst->elmt.pieton,lst->elmt.homme,lst->elmt.femme,lst->elmt.nonSpecifie);
-		lst = lst->suivant;
-	}
-	printf("\n");
-} 
 
 void pyramide(Chainon* lst){
 	int tranche = 0;
@@ -108,26 +76,144 @@ void pyramide(Chainon* lst){
 		scanf("%d", &tranche);
 		videBuffer();
 	}while(tranche > 150 || tranche < 1);
+	int genre=-1;
+	do{
+		printf("Voulez vous filtrez par genre ? \n[1] : Par homme\n[2] : Par femme \n[0] : Pas de filtre \n");
+		scanf("%d", &genre);
+		videBuffer();
+	}while(genre > 3 || genre < 0);
+	
+	int type=-1;
+	do{
+		printf("Voulez vous filtrez par type ? \n[1] : Par conducteur \n[2] : Par passager  \n[3] : Par pieton \n[0] : Pas de filtre \n");
+		scanf("%d", &type);
+		videBuffer();
+	}while(type > 4 || type < 0);
 	Chainon* plst = lst;
+	
 	while(plst != NULL){
 		StatAge sa = creeSA(tranche);
-		for(int i = 0; i < tranche && plst!=NULL; i++){
+		int debut = plst->elmt.age;
+		int fin = debut+tranche-1;
+		while(plst !=NULL && plst->elmt.age<= fin){
 			if(plst != NULL){
-				sa.total += plst->elmt.total;
-				sa.pieton += plst->elmt.pieton;
-				sa.passager += plst->elmt.passager;
-				sa.conducteur += plst->elmt.conducteur;
-				sa.homme += plst->elmt.homme;
-				sa.femme += plst->elmt.femme;
-				sa.nonSpecifie += plst->elmt.nonSpecifie;
+				for(int i = 0; i<3;i++){
+					for(int j=0;j<3;j++){
+						sa.stat[i][j] += plst->elmt.stat[i][j];
+					}
+				}
+				
 				plst = plst->suivant;
+				
 			}
 		}
-		printf("%d\n",sa.pieton);
-		printf("%f\n",(float)sa.pieton/sa.total);
-		printf("Tranche d'âge : %d-%d,Nombre au total : %d, pourcentage conducteur : %f%, pourcentage passager : %f%, pourcentage pieton : %f%, pourcentage d'homme : %f%, pourcentage de femme : %f%, pourcentage de non spécifié : %f%\n",plst->elmt.age-tranche, plst->elmt.age, sa.total, ((float)sa.conducteur / sa.total) * 100, ((float)sa.passager / sa.total) * 100, ((float)sa.pieton / sa.total) * 100, ((float)sa.homme / sa.total) * 100, ((float)sa.femme / sa.total) * 100, ((float)sa.nonSpecifie / sa.total) * 100);
+		int tt=0;
+		
+		for(int i = 0;i<3;i++){
+			for(int j=0;j<3;j++){
+				tt+=sa.stat[i][j];
+			}
+		}
+			
+		if (tt!=0){
+			printf("Tranche d'âge : %d-%d :\nNombre au total de personne  : %d\n",debut, fin, tt);
+			switch (genre){
+				case 1 :
+					//homme
+					switch (type){
+						case 1 :
+							//conducteur
+							printf("pourcentage d'hommes conducteurs : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 2 :
+							//passager
+							printf("pourcentage d'hommes passagers : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 3 :
+							//pieton
+							printf("pourcentage d'hommes piétons : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 0 :
+							//pas de filtre
+							printf("pourcentage d'hommes : %f%\n", ((float)(sa.stat[genre][0]+sa.stat[genre][1]+sa.stat[genre][2]) / tt) * 100);
+							break;
+							
+						default:
+							printf("autre pb 1\n");
+							break;
+					}
+					break;
+					
+				case 2 :
+					//femme
+					switch (type){
+						case 1 :
+							//conducteur
+							printf("pourcentage de femmes conductrices : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 2 :
+							//passager
+							printf("pourcentage de femmes passagères : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 3 :
+							//pieton
+							printf("pourcentage de femmes piétonnes : %f%\n", ((float)sa.stat[genre][type - 1] / tt) * 100);
+							break;
+							
+						case 0 :
+							//pas de filtre
+							printf("pourcentage de femmes: %f%\n", ((float)(sa.stat[genre][0]+sa.stat[genre][1]+sa.stat[genre][2]) / tt) * 100);
+							break;
+							
+						default:
+							printf("autre pb 2\n");
+							break;
+					}
+					break;	
+					
+				case 0 :
+					//pas de filtre
+					switch (type){
+						case 1 :
+							//conducteur
+							printf("pourcentage de conducteurs : %f%\n", ((float)(sa.stat[0][0]+sa.stat[1][0]+sa.stat[2][0]) / tt) * 100);
+							break;
+							
+						case 2 :
+							//passager
+							printf("pourcentage de passagers : %f%\n", ((float)(sa.stat[0][1]+sa.stat[1][1]+sa.stat[2][1]) / tt) * 100);
+							break;
+							
+						case 3 :
+							//pieton
+							printf("pourcentage de piétons : %f%\n", ((float)(sa.stat[0][2]+sa.stat[1][2]+sa.stat[2][2]) / tt) * 100);
+							break;
+							
+						case 0 :
+							//pas de filtre
+							printf("Nombre total : %f%\n", tt);
+							break;
+							
+						default:
+							printf("autre pb 3\n");
+							break;
+					}
+					break;
+				default :
+					printf("problème ici\n");
+					break;
+			}
+			printf("\n\n");
+			
+		}
 	}
 }
+
 
 void AGE_DATA(FILE *fichier){
 	
@@ -151,19 +237,10 @@ void AGE_DATA(FILE *fichier){
 		}
 	
 	}
-	affiche(liste);
-	//pyramide(liste);
+	
+	pyramide(liste);
 }
 
-int main(){
-	FILE * f= fopen("cy_crash_tech_big_shuffled.csv","r");
-	if (f==NULL){
-			printf("ERREUR");
-			exit(1);
-		}
-	AGE_DATA(f);
-	
-}
 
 
 
