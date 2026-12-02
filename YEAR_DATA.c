@@ -1,7 +1,4 @@
-#include<stdio.h>
-#include<stdlib.h>
-#define TAILLE 20
-#include"structure.h"
+#include"fonction.h"
 
 Annee creeAnnee(){
 	Annee a;
@@ -13,13 +10,6 @@ Annee creeAnnee(){
 	return a;
 }
 
-int max(int a, int b){
-	return a>b ? a:b;
-}
-
-void videBuffer(){
-	while(getchar()!='\n');
-}
 
 void year_data(FILE *fichier, Annee tab[TAILLE]){
 	char tmp[1000];
