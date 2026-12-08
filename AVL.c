@@ -1,22 +1,15 @@
 #include"fonction.h"
 
-Arbre* creerArbre(Vehicule* lst, char * cle){
+Arbre* creerArbre( char * cle){
 	Arbre* n = malloc(sizeof(Arbre));
-	n->cle = 
-	n->noeud = lst;
+	strcpy(n->cle,cle);
+	n->vehicules = NULL;
 	n->fg = NULL;
 	n->fd = NULL;
-	n->eq = taille(n->fd) - taille(n->fg);
+	n->eq = 0;
+	return n;
 }
 
-int taille(Arbre* a){
-	if(a==NULL){
-		return 0;
-	}
-	esle{
-		return 1+max(taille(a->fg),taille(a->fd));
-	}
-}
 
 Arbre* rotationGauche(Arbre* a){
 	int eqa, eqp;
@@ -27,7 +20,7 @@ Arbre* rotationGauche(Arbre* a){
 	eqa =a->eq;
 	eqp = pivot->eq;
 	a->eq = eqa - max(eqp,0) -1;
-	pivto->eq = min(min(eqa-2, eqa+eqp-2), min(eqa+eqp-2,eqp-1));
+	pivot->eq = min(min(eqa-2, eqa+eqp-2), min(eqa+eqp-2,eqp-1));
 	
 	return pivot;
 } 
@@ -41,7 +34,7 @@ Arbre* rotationDroite(Arbre* a){
 	eqa =a->eq;
 	eqp = pivot->eq;
 	a->eq = eqa - min(eqp,0) +1;
-	pivto->eq = max(max(eqa+2, eqa+eqp+2), max(eqa+eqp+2,eqp+1));
+	pivot->eq = max(max(eqa+2, eqa+eqp+2), max(eqa+eqp+2,eqp+1));
 	
 	return pivot;
 } 
@@ -81,20 +74,22 @@ Arbre* equilibrerAVL(Arbre* a){
 	 
 }
 
-Arbre* insertionAVL(Arbre* a, Vehicule* lst, int*h){
+Arbre* insertionAVL(Arbre* a, char * cle, int*h,Arbre** recup){
 	if(a==NULL){
 		*h=1;
-		return creerArbre(e);
+		*recup= creerArbre(cle);
+		return *recup ;
 	}
-	else if(e< a->elmt){
-		a->fg =insertionAVL(a->fg,e,h);
+	else if(strcmp(cle, a->cle)<0){
+		a->fg =insertionAVL(a->fg,cle,h,recup);
 		*h= -*h;
 	}
-	else if(e>a->elmt){
-		a->fd = insertionAVL(a->fd,e,h);
+	else if(strcmp(cle,a->cle)>0){
+		a->fd = insertionAVL(a->fd,cle,h,recup);
 	}
 	else{
 		*h=0;
+		*recup = a;
 		return a;
 	}
 	if (*h!=0){
@@ -109,4 +104,4 @@ Arbre* insertionAVL(Arbre* a, Vehicule* lst, int*h){
 	}
 	return a;
 }
-}
+
