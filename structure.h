@@ -24,7 +24,7 @@ typedef struct{
 	int type;
 	int genre;
 	int naissance;
-	int severite
+	int severite;
 }Donnee;
 
 typedef struct chainon{
@@ -33,19 +33,20 @@ typedef struct chainon{
 }Chainon;
 
 typedef struct victime{
-	Donnee elmt;
+	int age;
+	int type, genre, gravite;
 	struct victime* suivant;
 }Victime;
 
 typedef struct vehicule{
-	Victime* personne;
+	Victime* victimes;
 	int id;
 	int purpose;
 	struct vehicule* suivant;
 }Vehicule;
 
 typedef struct arbre{
-	Vehicule* lst;
+	Vehicule* vehicules;
 	char cle[12];
 	int eq;
 	struct arbre* fg;
