@@ -5,6 +5,7 @@
 #define TAILLE 20
 
 int max(int a,int b);
+int min(int a,int b);
 void videBuffer();
 
 Annee creeAnnee();
@@ -18,5 +19,16 @@ StatAge incremente(Donnee d, StatAge a);
 void pyramide(Chainon* lst);
 void AGE_DATA(FILE *fichier);
 
+Arbre* creerArbre(char * cle);
+Arbre* rotationGauche(Arbre* a);
+Arbre* rotationDroite(Arbre* a);
+Arbre* doubleRotaG(Arbre* a);
+Arbre* doubleRotaD(Arbre* a);
+Arbre* equilibrerAVL(Arbre* a);
+Arbre* insertionAVL(Arbre* a, char * cle, int* h, Arbre** recup);
 
+
+void ajouterVictime( Vehicule* v, int age, int type, int genre, int gravite);
+Vehicule* ajouterVehicule(Arbre* a, int id, int trajet);
+void crash_data(FILE * fichier);
 
