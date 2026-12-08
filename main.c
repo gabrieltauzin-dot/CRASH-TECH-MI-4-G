@@ -18,5 +18,12 @@ int main(int argc, char** argv){
 	else if(!strcmp(argv[1],"AGE_DATA")){
 		AGE_DATA(fichier);
 	}
+	else if(!strcmp(argv[1], "CRASH_DATA")){
+		crash_data(fichier);
+	}
+
+	else {
+		printf("Vous n'avez pas entrer de mode de tri");
+	}
 	return 0;
 }
