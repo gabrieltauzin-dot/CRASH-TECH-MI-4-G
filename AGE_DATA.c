@@ -23,28 +23,18 @@ StatAge creeSA(int age){
 }
 
 Chainon* ajouterCTrier(Chainon* lstSA, StatAge sa){
-	Chainon* n=creeChainon(sa);
+	Chainon* n = creeChainon(sa);
+	if(lstSA == NULL || lstSA->elmt.age > n->elmt.age){
+		n->suivant = lstSA;
+		return n;                
+	}
 	Chainon* lst = lstSA;
-	if (lstSA == NULL){
-		lst = n;
+	while(lst->suivant != NULL && lst->suivant->elmt.age < n->elmt.age){
+		lst = lst->suivant;
 	}
-	else if (lst->elmt.age>n->elmt.age){
-		n->suivant = lst;
-		lst = n;
-	}
-	else{
-		while(lst->suivant !=NULL && lst->suivant->elmt.age<n->elmt.age){
-			lst = lst->suivant;
-			}
-		if (lst->suivant ==NULL){
-			lst->suivant = n;
-		}
-		else{
-			n->suivant = lst->suivant;
-			lst->suivant = n;
-		}
-	}
-	return lst;
+	n->suivant = lst->suivant;
+	lst->suivant = n;
+	return lstSA;                 
 }
 
 Chainon* trouverC(Chainon* lst, int age){
@@ -81,19 +71,29 @@ void pyramide(Chainon* lst){
 		printf("Voulez vous filtrez par genre ? \n[1] : Par homme\n[2] : Par femme \n[0] : Pas de filtre \n");
 		scanf("%d", &genre);
 		videBuffer();
-	}while(genre > 3 || genre < 0);
+	}while(genre > 2 || genre < 0);
 	
 	int type=-1;
 	do{
 		printf("Voulez vous filtrez par type ? \n[1] : Par conducteur \n[2] : Par passager  \n[3] : Par pieton \n[0] : Pas de filtre \n");
 		scanf("%d", &type);
 		videBuffer();
-	}while(type > 4 || type < 0);
+	}while(type > 3 || type < 0);
+	
+	long total = 0;                    // <-- à ajouter ici
+	for(Chainon* p = lst; p != NULL; p = p->suivant){
+		for(int i = 0; i < 3; i++){
+			for(int j = 0; j < 3; j++){
+				total += p->elmt.stat[i][j];
+			}
+		}
+	}
+	
 	Chainon* plst = lst;
 	
 	while(plst != NULL){
 		StatAge sa = creeSA(tranche);
-		int debut = plst->elmt.age;
+		int debut = (plst->elmt.age / tranche) * tranche;
 		int fin = debut+tranche-1;
 		while(plst !=NULL && plst->elmt.age<= fin){
 			if(plst != NULL){
@@ -196,7 +196,7 @@ void pyramide(Chainon* lst){
 							
 						case 0 :
 							//pas de filtre
-							printf("Nombre total : %f%\n", tt);
+							printf("Nombre total : %.3f%%\n", tt*100.0 / total);
 							break;
 							
 						default:
@@ -227,7 +227,7 @@ void AGE_DATA(FILE *fichier){
 		
 		int age = qq.annee - qq.naissance;
 		Chainon* stocke = trouverC(liste,age);
-		if(qq.naissance!=0){
+		if(qq.naissance > 0 && age >= 0){
 			if (stocke==NULL ){
 				liste = ajouterCTrier(liste,creeSA(age));
 				stocke = trouverC(liste,age);
@@ -240,7 +240,6 @@ void AGE_DATA(FILE *fichier){
 	
 	pyramide(liste);
 }
-
 
 
 
