@@ -1,0 +1,60 @@
+## Crash Tech
+
+Programme en C qui calcule des statistiques sur les accidents de la route
+en France entre 2005 et 2024, à partir d'un fichier CSV.
+
+Projet préING2 - CY Tech - 2026-2027
+Auteurs : Gabriel Tauzin, Raphaêl Dufour, Ziad NOM
+
+## Compilation
+
+make          # compile et crée l'exécutable crashTech
+make clean    # supprime l'exécutable et les fichiers .o
+
+## Exécution
+
+```
+./crashTech <MODE> <fichier.csv>
+```
+
+Les deux arguments sont obligatoires.
+
+| Mode | Description |
+|------|-------------|
+| `YEAR_DATA` | Nombre d'accidents et de victimes par gravité pour une année |
+| `AGE_DATA` | Pyramide des âges, avec filtres par genre et type d'usager |
+| `CRASH_DATA` | Détail d'un accident (véhicules et victimes) recherché par année et ID |
+
+Exemple : `./crashTech YEAR_DATA data.csv`
+
+## Utilisation
+
+### YEAR_DATA
+Entrer une année entre 2005 et 2024, ou `0` pour quitter.
+
+### AGE_DATA
+Choisir la taille de la tranche d'âge, puis les filtres
+(genre, type d'usager) en tapant le numéro proposé par le menu.
+
+### CRASH_DATA
+Entrer l'année puis l'ID de l'accident (par exemple 2005 puis 1).
+Le programme affiche les véhicules, leur trajet et leurs victimes,
+ou indique qu'aucun accident ne correspond.
+
+## Format du fichier CSV
+
+Colonnes séparées par des `;`, avec une ligne d'en-tête :
+
+```
+year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose
+```
+
+## Organisation du code
+
+| Fichier | Rôle |
+|---------|------|
+| `main.c` | Lecture des arguments et choix du mode |
+| `YEAR_DATA.c` | Mode YEAR_DATA (tableau statique) |
+| `AGE_DATA.c` | Mode AGE_DATA (liste chaînée) |
+| `CRASH_DATA.c`, `AVL.c` | Mode CRASH_DATA (AVL, véhicules, victimes) |
+| `structure.h`, `fonction.h` | Structures et prototypes |
