@@ -3,9 +3,7 @@ Crash Tech
 Programme en C qui calcule des statistiques sur les accidents de la route
 en France entre 2005 et 2024, à partir d'un fichier CSV.
 
-Projet préING2 - CY Tech - 2026-2027
-Auteurs : Gabriel Tauzin, Raphaêl Dufour, Ziad NOM
-
+Fait par : Tauzin Gabriel, Dufour Raphaël, Badren Ziad
 -> Compilation
 
 make          # compile et crée l'exécutable crashTech
@@ -21,21 +19,7 @@ Les deux arguments sont obligatoires.
   AGE_DATA : Pyramide des âges, avec filtres par genre et type d'usager 
   CRASH_DATA : Détail d'un accident (véhicules et victimes) recherché par année et ID 
 
-Exemple : ./crashTech YEAR_DATA data.csv
-
--> Utilisation
-
---> YEAR_DATA
-Entrer une année entre 2005 et 2024, ou `0` pour quitter.
-
---> AGE_DATA
-Choisir la taille de la tranche d'âge, puis les filtres
-(genre, type d'usager) en tapant le numéro proposé par le menu.
-
---> CRASH_DATA
-Entrer l'année puis l'ID de l'accident (par exemple 2005 puis 1).
-Le programme affiche les véhicules, leur trajet et leurs victimes,
-ou indique qu'aucun accident ne correspond.
+  /!\ Le fichier csv doit être dans le dossier dans lequel ce programme est !
 
 --> Format du fichier CSV
 
