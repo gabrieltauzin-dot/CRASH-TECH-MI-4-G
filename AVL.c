@@ -74,7 +74,7 @@ Arbre* equilibrerAVL(Arbre* a){
 	 
 }
 
-Arbre* insertionAVL(Arbre* a, char * cle, int*h,Arbre** recup){
+Arbre* insertionAVL(Arbre* a, char * cle, int *h,Arbre** recup){
 	if(a==NULL){
 		*h=1;
 		*recup= creerArbre(cle);
@@ -104,4 +104,3 @@ Arbre* insertionAVL(Arbre* a, char * cle, int*h,Arbre** recup){
 	}
 	return a;
 }
-
