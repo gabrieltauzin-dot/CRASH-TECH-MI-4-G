@@ -1,4 +1,4 @@
-all : exe
+all : crashTech
 
 main.o : main.c fonction.h structure.h
 	gcc -o main.o -c main.c
@@ -17,10 +17,10 @@ AVL.o : AVL.c fonction.h structure.h
 CRASH_DATA.o : CRASH_DATA.c fonction.h structure.h
 	gcc -o CRASH_DATA.o -c CRASH_DATA.c
 
-exe : fonction_general.o YEAR_DATA.o AGE_DATA.o  main.o CRASH_DATA.o AVL.o
-	gcc *.o -o exe
+crashTech : fonction_general.o YEAR_DATA.o AGE_DATA.o  main.o CRASH_DATA.o AVL.o
+	gcc *.o -o crashTech
 	
 clean  :
-	rm exe
+	rm crashTech
 	rm *.o
 	
