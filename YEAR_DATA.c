@@ -53,4 +53,3 @@ void year_data(FILE *fichier, Annee tab[TAILLE]){
 		
 	}while(res!=0);
 }
-
