@@ -161,7 +161,7 @@ void crash_data(FILE * fichier){
 		printf("Saisissez l'id de l'accident\n");
 		scanf("%d",&id);
 		videBuffer();
-	}while (an<2005 || an>2024 && id<0);
+	}while (an<2005 || an>2024 || id<0);
 	
 	char recherche[13];
 	snprintf(recherche,sizeof(recherche), "%d%d",an,id);
