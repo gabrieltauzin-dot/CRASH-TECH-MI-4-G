@@ -222,9 +222,8 @@ void AGE_DATA(FILE *fichier){
 	int vide;
 	Donnee qq;
 	Chainon* liste = NULL;
-	
-	while(fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &qq.annee, &vide, &vide, &vide,&qq.type, &vide, &qq.genre, &qq.naissance, &vide)==9){
-		
+	int r;
+	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &qq.annee, &vide, &vide, &vide,&qq.type, &vide, &qq.genre, &qq.naissance, &vide))==9){
 		int age = qq.annee - qq.naissance;
 		Chainon* stocke = trouverC(liste,age);
 		if(qq.naissance > 0 && age >= 0){
@@ -236,6 +235,10 @@ void AGE_DATA(FILE *fichier){
 			stocke->elmt=incremente(qq,stocke->elmt);
 		}
 	
+	}
+	if(r != EOF){
+		printf("Erreur : fichier mal forme (ligne illisible)\n");
+		exit(1);
 	}
 	
 	pyramide(liste);
