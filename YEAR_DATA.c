@@ -16,7 +16,11 @@ void year_data(FILE *fichier, Annee tab[TAILLE]){
 	fgets(tmp,999,fichier);
 	int b, an, id, severite;
 	while(fscanf(fichier,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &an, &id, &b, &b, &b, &severite, &b, &b, &b)==9){
-		//printf("%d",severite);
+		
+		if(an < 2005 || an > 2024){
+			printf("Erreur : annee %d hors de la plage 2005-2024\n", an);
+			exit(1);
+		}
 		switch(severite){
 			case 0: 
 				break;
@@ -33,7 +37,7 @@ void year_data(FILE *fichier, Annee tab[TAILLE]){
 				tab[an-2005].blesse_leger++;
 				break;
 			default :
-				printf("==============\n");
+				printf("Errreur : gravité inconnue\n");
 				exit(2);
 		}
 		tab[an-2005].nb_accident = max(id,tab[an-2005].nb_accident);
