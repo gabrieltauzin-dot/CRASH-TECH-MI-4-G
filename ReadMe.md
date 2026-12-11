@@ -19,7 +19,7 @@ make clean    # supprime l'exécutable et les fichiers .o
 
 Les deux arguments sont obligatoires.
 
-YEAR_DATA : Nombre d'accidents et de victimes par gravité pour une année 
+YEAR_DATA : Nombre d'accidents et de victimes par gravité pour une année
 AGE_DATA : Pyramide des âges, avec filtres par genre et type d'usager 
 CRASH_DATA : Détail d'un accident (véhicules et victimes) recherché par année et ID 
 
