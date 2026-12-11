@@ -56,7 +56,7 @@ Arbre* rechercher(Arbre* a, char * elmt){
 	else if (strcmp(elmt, a->cle)<0){
 		return rechercher(a->fg,elmt);
 	}
-	else (strcmp(elmt, a->cle)>0){
+	else{
 		return rechercher(a->fd,elmt);
 	}
 }
