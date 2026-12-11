@@ -2,6 +2,10 @@
 
 Arbre* creerArbre( char * cle){
 	Arbre* n = malloc(sizeof(Arbre));
+	if(n==NULL){
+		print("ERREUR de mémoire\n");
+		exit(1);
+	}
 	strcpy(n->cle,cle);
 	n->vehicules = NULL;
 	n->fg = NULL;
