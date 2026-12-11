@@ -19,5 +19,6 @@ int min(int a, int b){
 }
 
 void videBuffer(){
-	while(getchar()!='\n');
+	int c;
+	while((c=getchar())!='\n' && c != EOF);
 }
