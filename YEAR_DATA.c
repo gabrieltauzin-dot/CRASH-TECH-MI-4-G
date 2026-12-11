@@ -12,6 +12,11 @@ Annee creeAnnee(){
 
 
 void year_data(FILE *fichier, Annee tab[TAILLE]){
+	/*
+	Procédure récupérant les données d'un fichier csv, les trie par année dans un tableau, puis demande à l'utilisateur quel année afficher
+	il affichera sur l'année concerné, le nombre d'accidents, de morts, de bléssés graves, de bléssés légers et de personnes indemnes
+	argument : un fichier contenant les données, et un tableau de taille constante TAILLE contenant des structure Annee
+	*/
 	char tmp[1000];
 	fgets(tmp,999,fichier);  // On passe la premiere ligne du fichier car c'est celle avec le nom des colonnes
 	int b, an, id, severite;  // b sert de variable temporaire pour récuperer les valeurs du fichier qui ne nous servent pas lors de la lecture d'une ligne
