@@ -1,17 +1,21 @@
-Crash Tech
+# Crash Tech
 
 Programme en C qui calcule des statistiques sur les accidents de la route
 en France entre 2005 et 2024, à partir d'un fichier CSV.
 
 Fait par : Tauzin Gabriel, Dufour Raphaël, Badren Ziad
--> Compilation
-
+##-> Compilation
+'''
 make          # compile et crée l'exécutable crashTech
+'''
+'''
 make clean    # supprime l'exécutable et les fichiers .o
+'''
 
--> Exécution
-
+##-> Exécution
+'''
 ./crashTech <MODE> <fichier.csv>
+'''
 
 Les deux arguments sont obligatoires.
 
@@ -21,7 +25,7 @@ Les deux arguments sont obligatoires.
 
   /!\ Le fichier csv doit être dans le dossier dans lequel ce programme est !
 
---> Format du fichier CSV
+###--> Format du fichier CSV
 
 Colonnes séparées par des `;`, avec une ligne d'en-tête :
 
