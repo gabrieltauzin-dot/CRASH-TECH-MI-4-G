@@ -16,6 +16,7 @@ StatAge creeSA(int age);
 Chainon* ajouterCTrier(Chainon* lstSA, StatAge sa);
 Chainon* trouverC(Chainon* lst, int age);
 StatAge incremente(Donnee d, StatAge a);
+void libererChainons(Chainon* lst);
 void pyramide(Chainon* lst);
 void AGE_DATA(FILE *fichier);
 
@@ -35,4 +36,7 @@ char* texteTrajet(int purpose);
 char* texteGenre(int genre);
 char* texteGravite(int gravite);
 void afficherAccident(Arbre* accident);
+void libererVictimes(Victime* v);
+void libererVehicules(Vehicule* v);
+void libererArbre(Arbre* a);
 void crash_data(FILE * fichier);
