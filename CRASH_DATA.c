@@ -128,6 +128,33 @@ void afficherAccident(Arbre* accident){
 	}
 }
 
+void libererVictimes(Victime* v){
+	while(v != NULL){
+		Victime* suivant = v->suivant;   
+		free(v);
+		v = suivant;
+	}
+}
+
+void libererVehicules(Vehicule* v){
+	while(v != NULL){
+		Vehicule* suivant = v->suivant;
+		libererVictimes(v->victimes);    
+		free(v);
+		v = suivant;
+	}
+}
+
+void libererArbre(Arbre* a){
+	if(a == NULL){
+		return;
+	}
+	libererArbre(a->fg);                 
+	libererArbre(a->fd);                 
+	libererVehicules(a->vehicules);      
+	free(a);                             
+}
+
 void crash_data(FILE * fichier){
 	char tmp[1000];
 	fgets(tmp,999,fichier);
@@ -168,20 +195,11 @@ void crash_data(FILE * fichier){
 	Arbre* accident = rechercher(a, recherche);
 	if (accident==NULL){
 		printf("L'accident n'existe pas\n");
+		libererArbre(a);
 		return;
 	}
-	/*double nb;
-	while(accident->vehicules !=NULL){
-		printf("ID du vehicules : %d\nType de trajet : %d\n",accident->vehicules->id, accident->vehicules->purpose);
-		while(accident->vehicules->victimes!=NULL){
-			printf("AGE : %d   GENRE : %d   SEVERITE : %d\n",accident->vehicules->victimes->age, accident->vehicules->victimes->genre,accident->vehicules->victimes->gravite);
-			accident->vehicules->victimes = accident->vehicules->victimes->suivant;
-		}
-		accident->vehicules = accident->vehicules->suivant;
-		printf("\n\n");
-		//nb++;*/
-		afficherAccident(accident);
+	afficherAccident(accident);
+	libererArbre(a);
 	
-	//printf("%.0f",nb);
 
 }
