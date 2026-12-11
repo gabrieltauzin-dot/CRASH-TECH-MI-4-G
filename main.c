@@ -34,5 +34,6 @@ int main(int argc, char** argv){
 	else {
 		printf("Vous n'avez pas entrer de mode de tri");
 	}
+	fclose(fichier);
 	return 0;
 }
