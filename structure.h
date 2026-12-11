@@ -47,7 +47,7 @@ typedef struct vehicule{
 
 typedef struct arbre{
 	Vehicule* vehicules;
-	char cle[12];
+	char cle[13];
 	int eq;
 	struct arbre* fg;
 	struct arbre* fd;
