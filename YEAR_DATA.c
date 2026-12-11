@@ -15,7 +15,8 @@ void year_data(FILE *fichier, Annee tab[TAILLE]){
 	char tmp[1000];
 	fgets(tmp,999,fichier);
 	int b, an, id, severite;
-	while(fscanf(fichier,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &an, &id, &b, &b, &b, &severite, &b, &b, &b)==9){
+	int r;
+	while((r=fscanf(fichier,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &an, &id, &b, &b, &b, &severite, &b, &b, &b))==9){
 		
 		if(an < 2005 || an > 2024){
 			printf("Erreur : annee %d hors de la plage 2005-2024\n", an);
@@ -41,6 +42,10 @@ void year_data(FILE *fichier, Annee tab[TAILLE]){
 				exit(2);
 		}
 		tab[an-2005].nb_accident = max(id,tab[an-2005].nb_accident);
+	}
+	if(r != EOF){
+		printf("Erreur : fichier mal forme (ligne illisible)\n");
+		exit(1);
 	}
 	int res=1;
 	do{
