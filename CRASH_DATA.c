@@ -29,6 +29,9 @@ Vehicule* ajouterVehicule(Arbre* a, int id, int trajet){
 		v = v->suivant;
 	}
 	Vehicule* n = malloc(sizeof(Vehicule));
+	if(n==NULL){
+		printf("Erreur de mémoire\n");
+		exit(1);
 	if(n == NULL){exit(1);}
 	n->id = id;
 	n->purpose = trajet;
