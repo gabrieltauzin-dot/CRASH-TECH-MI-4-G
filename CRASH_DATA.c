@@ -136,7 +136,8 @@ void crash_data(FILE * fichier){
 	int h;
 	Arbre * a = NULL;
 	Arbre * recup = NULL;
-	while(fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &idc, &idv, &vide,&type, &gravite,&genre , &naissance, &trajet)==9){
+	int r;
+	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &idc, &idv, &vide,&type, &gravite,&genre , &naissance, &trajet))==9){
 		char cle[13];
 		snprintf(cle, sizeof(cle), "%d%d", annee, idc);
 		a = insertionAVL(a, cle, &h, &recup);
@@ -146,6 +147,10 @@ void crash_data(FILE * fichier){
 			age = annee-naissance;
 		}
 		ajouterVictime(v,age,type,genre,gravite);
+	}
+	if(r != EOF){
+		printf("Erreur : fichier mal forme (ligne illisible)\n");
+		exit(1);
 	}
 	int an=-1;
 	int id=-1;
