@@ -1,7 +1,6 @@
 # Crash Tech
 
-Programme en C qui calcule des statistiques sur les accidents de la route
-en France entre 2005 et 2024, à partir d'un fichier CSV.
+Programme en C qui calcule des statistiques sur les accidents de la route en France entre 2005 et 2024, à partir d'un fichier CSV.
 
 Fait par : Tauzin Gabriel, Dufour Raphaël, Badren Ziad
 ## Compilation
