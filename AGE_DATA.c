@@ -58,6 +58,13 @@ StatAge incremente(Donnee d, StatAge a){
     return a;
 }
 
+void libererChainons(Chainon* lst){
+	while(lst != NULL){
+		Chainon* suivant = lst->suivant;
+		free(lst);
+		lst = suivant;
+	}
+}
 
 void pyramide(Chainon* lst){
 	int tranche = 0;
@@ -242,6 +249,7 @@ void AGE_DATA(FILE *fichier){
 	}
 	
 	pyramide(liste);
+	libererChainons(liste);
 }
 
 
