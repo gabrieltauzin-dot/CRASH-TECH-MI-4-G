@@ -1,10 +1,13 @@
 #include"fonction.h"
 
-
 int main(int argc, char** argv){
+	if (argc !=3){
+			printf("Erreur de saisie : il faut que l'appel du programme sois de la forme ./crashTech <MODE> <fichier.csv>\n");
+			exit(1);
+	}
 	FILE * fichier = fopen(argv[2],"r"); //ouverture du fichier
 	if (fichier == NULL){
-		printf("ERREUR");
+		printf("Erreur : fichier introuvable\n");
 			exit(1);
 	}
 
