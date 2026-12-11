@@ -5,17 +5,17 @@ en France entre 2005 et 2024, à partir d'un fichier CSV.
 
 Fait par : Tauzin Gabriel, Dufour Raphaël, Badren Ziad
 ## Compilation
-'''bash
+```bash
 make          # compile et crée l'exécutable crashTech
-'''
-'''bash
+```
+```bash
 make clean    # supprime l'exécutable et les fichiers .o
-'''
+```
 
 ## Exécution
-'''bash
+```bash
 ./crashTech <MODE> <fichier.csv>
-'''
+```
 
 Les deux arguments sont obligatoires.
 
