@@ -101,6 +101,7 @@ void pyramide(Chainon* lst){
 	Procédure permettant a l'utilisateur de choisir une taille de tranche d'age et des filtres, puis affiche les données par tranche d'age d'une liste de chainons
 	Argument : Une liste de chainons
 	*/
+/*
 	int tranche = 0;
 	do{  // Boucle de vérification du scanf()
 		printf("quelle trange d'age ? \n");
@@ -255,8 +256,103 @@ void pyramide(Chainon* lst){
 			
 		}
 	}
-}
+}*/
 
+void pyramide(Chainon* lst){
+
+	char* nomsGenre[] = {"Tous", "Hommes", "Femmes"};
+	char* nomsType[] = {"Tous", "Conducteurs", "Passagers", "Piétons"};
+	//demande des filtres
+	int tranche = 0;
+	do{
+		printf("quelle trange d'age ? \n");
+		scanf("%d", &tranche);
+		videBuffer();
+	}while(tranche > 150 || tranche < 1);
+	int genre=-1;
+	do{
+		printf("Voulez vous filtrez par genre ? \n[1] : Par homme\n[2] : Par femme \n[0] : Pas de filtre \n");
+		scanf("%d", &genre);
+		videBuffer();
+	}while(genre > 2 || genre < 0);
+	
+	int type=-1;
+	do{
+		printf("Voulez vous filtrez par type ? \n[1] : Par conducteur \n[2] : Par passager  \n[3] : Par pieton \n[0] : Pas de filtre \n");
+		scanf("%d", &type);
+		videBuffer();
+	}while(type > 3 || type < 0);
+
+	//creation du nombre de tranche;
+	Chainon* dernier = lst;
+	while(dernier->suivant != NULL){
+		dernier = dernier->suivant;
+	}
+	int nb = dernier->elmt.age / tranche + 1;
+	long valeurs[nb];
+	for(int i = 0; i < nb; i++){
+		valeurs[i] = 0;
+	}
+	
+	Chainon* p = lst;
+	//on additionne chaque age dans leur tranche
+	while(p!=NULL){
+		int i = p->elmt.age /tranche;
+		for(int g = 0; g < 3; g++){
+			if(genre == 0 || g == genre){
+				for(int j = 0; j < 3; j++){
+					if(type == 0 || j == type - 1){
+						valeurs[i] += p->elmt.stat[g][j];
+					}
+				}
+			}
+		}
+		p = p->suivant;
+	}
+
+	long total = 0;
+	long maxi = 0;
+	int bas = -1;
+	int haut = -1;
+	for(int i = 0; i < nb; i++){
+		total += valeurs[i];
+		if(valeurs[i] > maxi){
+			maxi = valeurs[i];
+		}
+		if(valeurs[i] > 0){
+			if(bas < 0){
+				bas = i;
+			}
+			haut = i;
+		}
+	}
+	if(total == 0){
+		printf("\nAucune personne ne correspond à ces filtres.\n");
+		return;
+	}
+	printf("\nFiltres appliqués\n");
+	printf("  Tranches d'âge : %d ans\n", tranche);
+	printf("  Genre          : %s\n", nomsGenre[genre]);
+	printf("  Usagers        : %s\n", nomsType[type]);
+	printf("  Personnes      : %ld\n\n", total);
+
+	for(int i = haut; i >= bas; i--){
+		int debut = i * tranche;
+		int fin = debut + tranche - 1;
+
+		// longueur de la barre : proportionnelle à la plus grande valeur (au moins 1 si non nulle)
+		int n = (int)(valeurs[i] * 50 / (double)maxi + 0.5);
+		if(valeurs[i] > 0 && n == 0){
+			n = 1;
+		}
+
+		printf("%3d-%-3d ", debut, fin);
+		for(int k = 0; k < n; k++){
+			printf("#");
+		}
+		printf(" %.1f%%\n", valeurs[i] * 100.0 / total);
+	}
+}
 
 void AGE_DATA(FILE *fichier){
 	/*
