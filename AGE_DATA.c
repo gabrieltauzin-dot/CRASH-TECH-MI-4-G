@@ -121,7 +121,7 @@ void pyramide(Chainon* lst){
 		videBuffer();
 	}while(type > 3 || type < 0);
 	
-	long total = 0;                    // <-- à ajouter ici
+	long total = 0;
 	for(Chainon* p = lst; p != NULL; p = p->suivant){
 		for(int i = 0; i < 3; i++){  
 			for(int j = 0; j < 3; j++){
