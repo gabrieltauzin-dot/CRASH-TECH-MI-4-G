@@ -22,7 +22,7 @@ Arbre* creerArbre( char * cle){
 
 Arbre* rotationGauche(Arbre* a){
 	/*
-	Fonction effecuant la rotation gauche sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre équilibré
+	Fonction effecuant la rotation gauche sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre 
 	Argument : un Arbre*
 	Retourne : un Arbre*
 	*/
@@ -41,7 +41,7 @@ Arbre* rotationGauche(Arbre* a){
 
 Arbre* rotationDroite(Arbre* a){
 	/*
-	Fonction effecuant la rotation droite sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre équilibré
+	Fonction effecuant la rotation droite sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre 
 	Argument : un Arbre*
 	Retourne : un Arbre*
 	*/
@@ -60,7 +60,7 @@ Arbre* rotationDroite(Arbre* a){
 
 Arbre* doubleRotaD(Arbre* a){
 	/*
-	Fonction effecuant la double rotation gauche sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre équilibré
+	Fonction effecuant la double rotation gauche sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre 
 	Argument : un Arbre*
 	Retourne : un Arbre*
 	*/
@@ -71,7 +71,7 @@ Arbre* doubleRotaD(Arbre* a){
 
 Arbre* doubleRotaG(Arbre* a){
 	/*
-	Fonction effecuant la double rotation droite sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre équilibré
+	Fonction effecuant la double rotation droite sur un AVL pour le rééquilibrer, met à jour l'équilibre des noeuds puis renvoie l'arbre 
 	Argument : un Arbre*
 	Retourne : un Arbre*
 	*/
@@ -108,7 +108,7 @@ Arbre* equilibrerAVL(Arbre* a){
 	 
 }
 
-Arbre* insertionAVL(Arbre* a, char * cle, int *h,Arbre** recup){
+Arbre* insertionAVL(Arbre* a, char * cle, int *h, Arbre** recup){
 	/*
 	Fonction récursive permettant de créer un arbre a partir d'un ID et de l'insérer dans un AVL tout en rééquilibrant celui-ci et en mettant a jour la valeur d'équilibre des noeuds
 	Argument : un Arbre*, une liste de caractères, un int* et un pointeur vers un Arbre*
