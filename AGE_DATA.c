@@ -263,6 +263,7 @@ void pyramide(Chainon* lst){
 	Procédure permettant a l'utilisateur de choisir une taille de tranche d'age et des filtres, puis affiche les données par tranche d'age d'une liste de chainons
 	Argument : Une liste de chainons
 	*/
+	//pour gérer l'affichage après
 	char* nomsGenre[] = {"Tous", "Hommes", "Femmes"};
 	char* nomsType[] = {"Tous", "Conducteurs", "Passagers", "Piétons"};
 	//demande des filtres
@@ -288,7 +289,7 @@ void pyramide(Chainon* lst){
 
 	//creation du nombre de tranche;
 	Chainon* dernier = lst;
-	while(dernier->suivant != NULL){
+	while(dernier->suivant != NULL){//on cherche le dernier pour calculer le nombre de trnahce exact
 		dernier = dernier->suivant;
 	}
 	int nb = dernier->elmt.age / tranche + 1;
@@ -300,39 +301,40 @@ void pyramide(Chainon* lst){
 	Chainon* p = lst;
 	//on additionne chaque age dans leur tranche
 	while(p!=NULL){
-		int i = p->elmt.age /tranche;
-		for(int g = 0; g < 3; g++){
-			if(genre == 0 || g == genre){
-				for(int j = 0; j < 3; j++){
+		int i = p->elmt.age /tranche; //numero de la tranche
+		for(int g = 0; g < 3; g++){//les genres
+			if(genre == 0 || g == genre){ //si c'est sans filtre ou le genre qu'on renseigne
+				for(int j = 0; j < 3; j++){//type
 					if(type == 0 || j == type - 1){
-						valeurs[i] += p->elmt.stat[g][j];
+						valeurs[i] += p->elmt.stat[g][j];//on ajoute le nombre de personne
 					}
 				}
 			}
 		}
 		p = p->suivant;
 	}
-
+	//calcul pour l'affichage
 	long total = 0;
-	long maxi = 0;
-	int bas = -1;
-	int haut = -1;
+	long maxi = 0; //pour les longueurs de barres
+	int bas = -1; //num de la premiere tranche
+	int haut = -1; //num de la dernière tranche
 	for(int i = 0; i < nb; i++){
 		total += valeurs[i];
 		if(valeurs[i] > maxi){
 			maxi = valeurs[i];
 		}
 		if(valeurs[i] > 0){
-			if(bas < 0){
+			if(bas < 0){ //on garde en mémoire la première tranche non vice
 				bas = i;
 			}
-			haut = i;
+			haut = i; //on met à jour la dernière à chaque tranche non vide
 		}
 	}
-	if(total == 0){
+	if(total == 0){//pour éviter la div par zero
 		printf("\nAucune personne ne correspond à ces filtres.\n");
 		return;
 	}
+	//affichage
 	printf("\nFiltres appliqués\n");
 	printf("  Tranches d'âge : %d ans\n", tranche);
 	printf("  Genre          : %s\n", nomsGenre[genre]);
@@ -343,15 +345,15 @@ void pyramide(Chainon* lst){
 		int debut = i * tranche;
 		int fin = debut + tranche - 1;
 
-		// longueur de la barre : proportionnelle à la plus grande valeur (au moins 1 si non nulle)
+		// longueur de la barre : proportionnelle à la plus grande valeur 
 		int n = (int)(valeurs[i] * 50 / (double)maxi + 0.5);
 		if(valeurs[i] > 0 && n == 0){
-			n = 1;
+			n = 1;//pour pas qu'une tranche ai pas de #
 		}
 
-		printf("%3d-%-3d ", debut, fin);
+		printf("%3d-%-3d ", debut, fin);//nom de la tranche
 		for(int k = 0; k < n; k++){
-			printf("#");
+			printf("#"); //affichage de la barre
 		}
 		printf(" %.1f%%\n", valeurs[i] * 100.0 / total);
 	}
