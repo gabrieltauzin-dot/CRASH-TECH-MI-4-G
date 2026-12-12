@@ -1,6 +1,11 @@
 #include"fonction.h"
 
 Chainon* creeChainon(StatAge a){
+	/*
+	Fonction permettant de créer un nouveau Chainon contenant un StatAge
+	Argument : Une variable de type StatAge
+	Retourne : Une variable de type Chainon
+	*/
 	Chainon* nouveau = malloc(sizeof(Chainon));
 	if (nouveau==NULL){
 		printf("ERREUR DE MEMOIRE !\n");
@@ -10,37 +15,53 @@ Chainon* creeChainon(StatAge a){
 	nouveau->suivant = NULL;
 	return nouveau;
 }
+
 StatAge creeSA(int age){
+	/*
+	Fonction permettant de créer un StatAge et d'initialiser toutes les cases du tableau qu'il contient a 0
+	Argument : un int
+	Retourne : Une variable de type StatAge
+	*/
 	StatAge nouveau;
 	nouveau.age = age;
-	for (int i=0; i<3;i++){
+	for (int i=0; i<3;i++){  // Double boucle permettant d'initialiser chaque cases du tableau de tableau à 0
 		for (int j=0;j<3;j++){
 			nouveau.stat[i][j]=0;
 		}
 	}
-	
 	return nouveau;
 }
 
 Chainon* ajouterCTrier(Chainon* lstSA, StatAge sa){
+	/*
+	Fonction permettant d'ajouter à une liste de chainon, un chainon contenant un StatAge
+	Arguments : une liste de Chainon et un StatAge
+	Retourne : la liste de Chainon
+	*/
 	Chainon* n = creeChainon(sa);
-	if(lstSA == NULL || lstSA->elmt.age > n->elmt.age){
-		n->suivant = lstSA;
+	if(lstSA == NULL || lstSA->elmt.age > n->elmt.age){  // Si la liste est vide, ou que l'age du premier élément est plus grand que notre nouveau chainon
+		n->suivant = lstSA;  // On ajoute notre nouveau chainon en début de liste
 		return n;                
 	}
 	Chainon* lst = lstSA;
-	while(lst->suivant != NULL && lst->suivant->elmt.age < n->elmt.age){
+	while(lst->suivant != NULL && lst->suivant->elmt.age < n->elmt.age){  // Sinon on parcours la liste jusqu'a ce que le chainon suivant soit, soit nul, soit supérieur a notre nouveau chainon
 		lst = lst->suivant;
 	}
-	n->suivant = lst->suivant;
+	n->suivant = lst->suivant;  // On ajoute le chainon à la liste
 	lst->suivant = n;
 	return lstSA;                 
 }
 
 Chainon* trouverC(Chainon* lst, int age){
-	while(lst!=NULL){
-		if(lst->elmt.age == age){
-			return lst;
+	/*
+	Fonction permettant de chercher dans une liste de chainon, un chainon contenant l'age
+	puis renvoie un pointeur vers celui-ci si trouvé, sinon NULL
+	Arguments : Une liste de Chainon et un int
+	Retourne : une liste de Chainon (ou NULL si pas trouvé)
+	*/
+	while(lst!=NULL){   // On parcourt la liste pour trouver un certain age
+		if(lst->elmt.age == age){ 
+			return lst;  // Si trouvé, on renvoie un pointeur sur le chainon en question 
 		}
 		lst = lst->suivant;
 	}
@@ -48,40 +69,53 @@ Chainon* trouverC(Chainon* lst, int age){
 }
 
 StatAge incremente(Donnee d, StatAge a){
+	/*
+	Permet d'augmenter les valeurs contenue dans le StatAge en fonction d'un Donnee
+	Arguments : Une Donnee et un StatAge
+	Retourne : un StatAge
+	*/
     if (d.genre < 0 || d.genre > 2 ||
-        d.type < 1 || d.type > 3) {
+        d.type < 1 || d.type > 3) {  // Si la valeur obtenue est erronée on renvoit juste a
         return a;
     }
 
-    a.stat[d.genre][d.type - 1]++;
+    a.stat[d.genre][d.type - 1]++;  // Sinon on incrémente la case du tableau correspondante
 
     return a;
 }
 
 void libererChainons(Chainon* lst){
+		/*
+		procédure Libèrant les Chainons de la liste de Chainon
+		Argument : Une liste de Chainon
+		*/
 	while(lst != NULL){
-		Chainon* suivant = lst->suivant;
-		free(lst);
+		Chainon* suivant = lst->suivant;  // On parcourt la liste de chainon
+		free(lst);  // Et on libère chaque chainon
 		lst = suivant;
 	}
 }
 
 void pyramide(Chainon* lst){
+	/*
+	Procédure permettant a l'utilisateur de choisir une taille de tranche d'age et des filtres, puis affiche les données par tranche d'age d'une liste de chainons
+	Argument : Une liste de chainons
+	*/
 	int tranche = 0;
-	do{
+	do{  // Boucle de vérification du scanf()
 		printf("quelle trange d'age ? \n");
 		scanf("%d", &tranche);
 		videBuffer();
 	}while(tranche > 150 || tranche < 1);
 	int genre=-1;
-	do{
+	do{  // Boucle de vérification du scanf()
 		printf("Voulez vous filtrez par genre ? \n[1] : Par homme\n[2] : Par femme \n[0] : Pas de filtre \n");
 		scanf("%d", &genre);
 		videBuffer();
 	}while(genre > 2 || genre < 0);
 	
 	int type=-1;
-	do{
+	do{  // Boucle de vérification du scanf()
 		printf("Voulez vous filtrez par type ? \n[1] : Par conducteur \n[2] : Par passager  \n[3] : Par pieton \n[0] : Pas de filtre \n");
 		scanf("%d", &type);
 		videBuffer();
@@ -89,9 +123,9 @@ void pyramide(Chainon* lst){
 	
 	long total = 0;                    // <-- à ajouter ici
 	for(Chainon* p = lst; p != NULL; p = p->suivant){
-		for(int i = 0; i < 3; i++){
+		for(int i = 0; i < 3; i++){  
 			for(int j = 0; j < 3; j++){
-				total += p->elmt.stat[i][j];
+				total += p->elmt.stat[i][j];  // On additionne toutes les données pour avoir les statistiques totales
 			}
 		}
 	}
@@ -99,14 +133,14 @@ void pyramide(Chainon* lst){
 	Chainon* plst = lst;
 	
 	while(plst != NULL){
-		StatAge sa = creeSA(tranche);
-		int debut = (plst->elmt.age / tranche) * tranche;
+		StatAge sa = creeSA(tranche);  // On va stocker les données de plusieurs années pour avoir les stats sur la tranche demandée
+		int debut = (plst->elmt.age / tranche) * tranche;  // On récupère le début et la fin de la tranche en cours pour pouvoir afficher correctement celle-ci après
 		int fin = debut+tranche-1;
 		while(plst !=NULL && plst->elmt.age<= fin){
 			if(plst != NULL){
 				for(int i = 0; i<3;i++){
 					for(int j=0;j<3;j++){
-						sa.stat[i][j] += plst->elmt.stat[i][j];
+						sa.stat[i][j] += plst->elmt.stat[i][j];  // Addition des données de la tranche d'age
 					}
 				}
 				
@@ -118,11 +152,13 @@ void pyramide(Chainon* lst){
 		
 		for(int i = 0;i<3;i++){
 			for(int j=0;j<3;j++){
-				tt+=sa.stat[i][j];
+				tt+=sa.stat[i][j];  // On récupère le total de personnes dans cette tranche d'age
 			}
 		}
 			
 		if (tt!=0){
+
+			// Affichage, via plusieurs switch case, des statistiques en fonction des filttres demandés
 			printf("Tranche d'âge : %d-%d :\nNombre au total de personne  : %d\n",debut, fin, tt);
 			switch (genre){
 				case 1 :
@@ -223,23 +259,27 @@ void pyramide(Chainon* lst){
 
 
 void AGE_DATA(FILE *fichier){
-	
+	/*
+	Procédure stockant les données d'un fichier pour ensuite afficher les statistiques par age des personnes, l'utilisateur pourra décider d'une taille de tranche d'age pour afficher les données
+	et de mettre ou non des filtres
+	Argument : Un FILE
+	*/
 	char tmp[1000];
-	fgets(tmp,999,fichier);
-	int vide;
-	Donnee qq;
-	Chainon* liste = NULL;
+	fgets(tmp,999,fichier);  // On passe la première ligne du fichier car il y a juste le nom des différentes données
+	int vide;  // Variable temporaire pour récupérer les données inutile
+	Donnee qq;  // Variable pour stocker les données liés à une personne
+	Chainon* liste = NULL; 
 	int r;
-	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &qq.annee, &vide, &vide, &vide,&qq.type, &vide, &qq.genre, &qq.naissance, &vide))==9){
+	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &qq.annee, &vide, &vide, &vide,&qq.type, &vide, &qq.genre, &qq.naissance, &vide))==9){  // On récupère les données qui nous intérresse par ligne
 		int age = qq.annee - qq.naissance;
 		Chainon* stocke = trouverC(liste,age);
-		if(qq.naissance > 0 && age >= 0){
-			if (stocke==NULL ){
-				liste = ajouterCTrier(liste,creeSA(age));
+		if(qq.naissance > 0 && age >= 0){  // On fait attention à ce que les données du fichier soit correcte
+			if (stocke==NULL ){  // Si le chainon de l'age de la personne n'existe pas encore
+				liste = ajouterCTrier(liste,creeSA(age));  // On le créé puis l'ajoute à la liste
 				stocke = trouverC(liste,age);
 				
 			}
-			stocke->elmt=incremente(qq,stocke->elmt);
+			stocke->elmt=incremente(qq,stocke->elmt);  // On ajoute les données de la personne
 		}
 	
 	}
