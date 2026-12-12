@@ -96,7 +96,7 @@ void libererChainons(Chainon* lst){
 	}
 }
 
-void pyramide(Chainon* lst){
+//void pyramide(Chainon* lst){
 	/*
 	Procédure permettant a l'utilisateur de choisir une taille de tranche d'age et des filtres, puis affiche les données par tranche d'age d'une liste de chainons
 	Argument : Une liste de chainons
