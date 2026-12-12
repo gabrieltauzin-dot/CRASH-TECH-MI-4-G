@@ -4,7 +4,7 @@ typedef struct {
 	int mort;
 	int blesse_grave;
 	int blesse_leger;
-}Annee;
+}Annee;  // Structure pour stocker les données par année
 
 typedef struct a {
 	int age;
@@ -17,7 +17,7 @@ typedef struct a {
 	nonSpecifie; [0] */
 	int stat[3][3];
 
-}StatAge;
+}StatAge;  // Structure contenant les statistiques de toutes les personnes d'un même age
 
 typedef struct{
 	int annee;
@@ -25,25 +25,25 @@ typedef struct{
 	int genre;
 	int naissance;
 	int severite;
-}Donnee;
+}Donnee;  // Structure permettant de stocker les données d'une personne
 
 typedef struct chainon{
 	StatAge elmt;
 	struct chainon* suivant;
-}Chainon;
+}Chainon;  // Structure chainon contenant un StatAge et un pointeur vers le Chainon suivant
 
 typedef struct victime{
 	int age;
 	int type, genre, gravite;
 	struct victime* suivant;
-}Victime;
+}Victime;  // Structure chainon contenant les données d'une victime et un pointeur vers la victime suivante
 
 typedef struct vehicule{
 	Victime* victimes;
 	int id;
 	int purpose;
 	struct vehicule* suivant;
-}Vehicule;
+}Vehicule;  // Structure chainon contenant les données d'un trajet par véhicules avec une liste de chainon de ses victimes associés, et un pointeur vers le véhicule suivant
 
 typedef struct arbre{
 	Vehicule* vehicules;
@@ -51,4 +51,4 @@ typedef struct arbre{
 	int eq;
 	struct arbre* fg;
 	struct arbre* fd;
-}Arbre;
+}Arbre;  // Structure AVL dont chaque noeud représente un accident dans lequel contient un ID permettant de l'identifier, et une liste de chainons des véhicules associés
