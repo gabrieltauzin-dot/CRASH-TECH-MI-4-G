@@ -26,19 +26,20 @@ Vehicule* ajouterVehicule(Arbre* a, int id, int trajet){
 	*/
 	Vehicule* prec = NULL;  // On fait une variable pointant sur le véhicules précédent de la liste de véhicules, pour ensuite y ajouter le nouveau au bon endroit
 	Vehicule* v = a->vehicules;
-	while(v != NULL && v->id < id){  // On parcourt la liste de véhicules jusqu'a trouver un ID plus grand (ce qui veut dire que notre véhicule se place juste avant) ou atteindre le bout de la liste
+	while(v != NULL && v->id < id){  // On parcours la liste tant que l'id est plus petit que l'id en paramètre
 		prec = v;
 		v = v->suivant;
 	}
-	while(v !=NULL && v->id ==id){
+	while(v !=NULL && v->id ==id){ // si l'id existe déja
 		if(v->id ==id){
-				if (v->purpose<=0 && trajet>0){
+				if (v->purpose<=0 && trajet>0){ //si le purpose est pas renseignée et que on peut le mettre a jour, on le met a jours
 						v->purpose = trajet;
 				}
 				return v;
 		}
 		v = v->suivant;
 	}
+	//sinon , on crée un véhicule car on l'as pas trouver puis on le relie au reste
 	Vehicule* n = malloc(sizeof(Vehicule));
 	if(n==NULL){
 		printf("Erreur de mémoire\n");
