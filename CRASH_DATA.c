@@ -2,20 +2,31 @@
 #include"fonction.h"
 
 void ajouterVictime( Vehicule* v, int age, int type, int genre, int gravite){
-	Victime* n = malloc(sizeof(Victime));
-	if ( n == NULL){exit(1);}
+	/*
+	Procédure permettant d'ajouter une victime et toutes ses données à la liste de victimes contenues dans un Vehicule
+	Arguments : une liste de chainon de type Vehicule, 4 int
+	*/
+	Victime* n = malloc(sizeof(Victime));  // Allocation d'espace pour la Victime
+	if (n == NULL){
+		exit(1);
+	}
 	n->age = age;
 	n->type = type;
 	n->genre = genre;
 	n->gravite = gravite;
-	n->suivant = v->victimes;
+	n->suivant = v->victimes;  // Ajout au début de la liste
 	v->victimes = n;
 }
 
 Vehicule* ajouterVehicule(Arbre* a, int id, int trajet){
-	Vehicule* prec = NULL;
+	/*
+
+	Argument : un Arbre*, 2 int
+	Retourne : un pointeur vers un chainon Vehicule
+	*/
+	Vehicule* prec = NULL;  // On fait une variable pointant sur le véhicules précédent de la liste de véhicules, pour ensuite y ajouter le nouveau au bon endroit
 	Vehicule* v = a->vehicules;
-	while(v != NULL && v->id < id){
+	while(v != NULL && v->id < id){  // On parcourt la liste de véhicules jusqu'a trouver un ID plus grand (ce qui veut dire que notre véhicule se place juste avant) ou atteindre le bout de la liste
 		prec = v;
 		v = v->suivant;
 	}
@@ -46,23 +57,34 @@ Vehicule* ajouterVehicule(Arbre* a, int id, int trajet){
 	}
 	return n;
 }
+
 Arbre* rechercher(Arbre* a, char * elmt){
+	/*
+	Fonction récursive permettant de rehercher un accident par sa clé dans un arbre
+	Argument : un Arbre* et une chaine de caractères
+	Retourne : un Arbre* (ou NULL si pas trouve)
+	*/
 	if (a==NULL){
 		return NULL;
 	}
-	else if (strcmp(elmt, a->cle)==0){
+	else if (strcmp(elmt, a->cle)==0){  // Noeud trouvé
 		return a;
 	}
-	else if (strcmp(elmt, a->cle)<0){
+	else if (strcmp(elmt, a->cle)<0){  // la clé recherché est plus petite que celle de cet arbre donc on cherche dans son fils gauche
 		return rechercher(a->fg,elmt);
 	}
-	else{
+	else{  // la clé recherché est plus grande que celle de cet arbre donc on cherche dans son fils droit
 		return rechercher(a->fd,elmt);
 	}
 }
 
 
 char* texteTrajet(int purpose){
+	/*
+	Fonction permettant de récupérer l'affichage correct du trajet
+	Argument : un int
+	Retourne : une chaine de caractères
+	*/
 	switch(purpose){
 		case 1:  return "Domicile - travail";
 		case 2:  return "Domicile - ecole";
@@ -77,6 +99,11 @@ char* texteTrajet(int purpose){
 
 
 char* texteGenre(int genre){
+	/*
+	Fonction permettant de récupérer l'affichage correct concernant le genre de la personne
+	Argument : un int
+	Retourne : une chaine de caractères
+	*/
 	switch(genre){
 		case 1:  return "Masculin";
 		case 2:  return "Feminin";
@@ -86,6 +113,11 @@ char* texteGenre(int genre){
 
 
 char* texteGravite(int gravite){
+	/*
+	Fonction permettant de récupérer l'affichage correct concernant la gravité de la blessure
+	Argument : un int
+	Retourne : une chaine de caractères
+	*/
 	switch(gravite){
 		case 1:  return "Indemne";
 		case 2:  return "Tue";
@@ -97,6 +129,11 @@ char* texteGravite(int gravite){
 
 
 char* texteType(int type){
+	/*
+	Fonction permettant de récupérer l'affichage correct du type de personne (conducteur, passager, ou pieton)
+	Argument : un int
+	Retourne : une chaine de caractères
+	*/
 	switch(type){
 		case 1:  return "Conducteur";
 		case 2:  return "Passager";
@@ -107,14 +144,18 @@ char* texteType(int type){
 
 
 void afficherAccident(Arbre* accident){
+	/*
+	Procédure affichant la liste des victimes contenues dans Vehicule, ainsi que leurs caractéristiques
+	Argument : un Arbre*
+	*/
 	Vehicule* v = accident->vehicules;
 	while(v != NULL){
 		printf("Vehicule n°%d - Trajet : %s\n", v->id, texteTrajet(v->purpose));
 
 		Victime* vic = v->victimes;
-		while(vic != NULL){
+		while(vic != NULL){  // Parcours de la liste des victimes, et affichage de leurs caractéristiques
 			printf("   %s  ", texteType(vic->type));
-			if(vic->age < 0){
+			if(vic->age < 0){  // Si la donnée du fichier n'est pas renseignée
 				printf("age inconnu  ");
 			}
 			else{
@@ -129,51 +170,68 @@ void afficherAccident(Arbre* accident){
 }
 
 void libererVictimes(Victime* v){
-	while(v != NULL){
+	/*
+	Procédure permettant de libérer les chainons de la liste de chainons Victimes
+	Argument : une liste de chainons
+	*/
+	while(v != NULL){  // Parcourt de la liste de chainons
 		Victime* suivant = v->suivant;   
-		free(v);
+		free(v);  // Libère le chainon
 		v = suivant;
 	}
 }
 
 void libererVehicules(Vehicule* v){
-	while(v != NULL){
+	/*
+	Procédure permettant de libérer les chainons de la liste de chainons Vehicules, et la liste Victimes contenue dans Vehicule
+	Argument : une liste de chainons
+	*/
+	while(v != NULL){  // Parcourt de la liste de chainons
 		Vehicule* suivant = v->suivant;
-		libererVictimes(v->victimes);    
-		free(v);
+		libererVictimes(v->victimes); // Libère les chainons de la liste Victimes contenue dans Vehicule
+		free(v);  // Libère le chainon
 		v = suivant;
 	}
 }
 
 void libererArbre(Arbre* a){
+	/*
+	Procédure récursive permettant de libérer les noeuds d'un arbre, ainsi que les listes de chainons contenues dedans
+	argument : un Arbre*
+	*/
 	if(a == NULL){
 		return;
 	}
-	libererArbre(a->fg);                 
-	libererArbre(a->fd);                 
-	libererVehicules(a->vehicules);      
-	free(a);                             
+	libererArbre(a->fg);  // Appel récursive avec le fils gauche
+	libererArbre(a->fd);  // Appel récursive avec le fils droit
+	libererVehicules(a->vehicules); 
+	free(a);  // Libère l'arbre     
 }
 
 void crash_data(FILE * fichier){
+	/*
+	Procédure permettant de récupérer les données du fichier et de les trier par accident (dans des arbres) puis vehicules (dans des chainons) et par victimes (dans des chainons de chainons)
+	Puis demande a l'utilisateur un accident a afficher, et en affiche ses données
+	Argument : un FILE
+	*/
 	char tmp[1000];
-	fgets(tmp,999,fichier);
+	fgets(tmp,999,fichier);  // On passe la première ligne du fichier car c'est juste le nom des données
 	int vide;
 	int annee, naissance, type, genre, gravite, trajet, idv, idc;
 	int h;
 	Arbre * a = NULL;
 	Arbre * recup = NULL;
 	int r;
-	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &idc, &idv, &vide,&type, &gravite,&genre , &naissance, &trajet))==9){
+	while((r=fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &idc, &idv, &vide,&type, &gravite,&genre , &naissance, &trajet))==9){  // Lecture du fichier ligne par ligne
 		char cle[13];
-		snprintf(cle, sizeof(cle), "%d%d", annee, idc);
-		a = insertionAVL(a, cle, &h, &recup);
-		Vehicule* v = ajouterVehicule(recup, idv, trajet);
+		snprintf(cle, sizeof(cle), "%d%d", annee, idc);  // Fusionne l'année et l'ID pour obtenir la clé du noeud de l'arbre
+		a = insertionAVL(a, cle, &h, &recup); 
+		Vehicule* v = ajouterVehicule(recup, idv, trajet);  // Ajout du véhicule au bon noeud de l'arbre
 		int age = -1;
-		if (naissance>0){	
+		if (naissance>0){
 			age = annee-naissance;
 		}
-		ajouterVictime(v,age,type,genre,gravite);
+		ajouterVictime(v,age,type,genre,gravite);  // Ajout d'une victime dans le bon Vehicule
 	}
 	if(r != EOF){
 		printf("Erreur : fichier mal forme (ligne illisible)\n");
@@ -181,7 +239,7 @@ void crash_data(FILE * fichier){
 	}
 	int an=-1;
 	int id=-1;
-	do{
+	do{  // Boucle de vérification des scanf()
 		printf("Saisissez l'annee \n");
 		scanf("%d",&an);
 		videBuffer();
@@ -191,7 +249,7 @@ void crash_data(FILE * fichier){
 	}while (an<2005 || an>2024 || id<0);
 	
 	char recherche[13];
-	snprintf(recherche,sizeof(recherche), "%d%d",an,id);
+	snprintf(recherche,sizeof(recherche), "%d%d",an,id);  // Fusionne l'année et l'ID recherché pour obtenir la clé de l'accident voulu par l'utilisateur
 	Arbre* accident = rechercher(a, recherche);
 	if (accident==NULL){
 		printf("L'accident n'existe pas\n");
